@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>阮迪云 · 作品集</title>
+<style>
+  :root {
+    --bg-dark: #0a0a0c;
+    --bg: #ffffff;
+    --bg-soft: #f7f7f9;
+    --text: #1a1a1a;
+    --muted: #666;
+    --on-dark: #ececf4;
+    --on-dark-muted: #b9bdcc;
+    --accent: #ff6b5e;
+    --accent-deep: #1a1b2e;
+    --border: #e8e8ec;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family:"PingFang SC","Microsoft YaHei",sans-serif; color:var(--text); line-height:1.75; }
+
+  /* ===== 首屏 Hero（深色，含作品目录） ===== */
+  .hero {
+    background: var(--bg-dark); color: var(--on-dark);
+    min-height:100vh; padding: 80px 7vw 60px;
+    display:flex; flex-direction:column; justify-content:center;
+  }
+  .hero .eyebrow { font-size:13px; letter-spacing:5px; color:var(--accent); margin-bottom:16px; }
+  .hero h1 { font-size:clamp(46px,8vw,80px); font-weight:800; letter-spacing:2px; line-height:1.1; }
+  .hero .tagline { font-size:clamp(15px,2vw,19px); color:var(--on-dark-muted); max-width:560px; margin-top:18px; }
+  .hero .scroll-note { margin-top:48px; font-size:13px; color:var(--on-dark-muted); letter-spacing:2px; }
+
+  /* 作品目录（首页导航） */
+  .toc { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:52px; }
+  .toc a { text-decoration:none; color:var(--on-dark); }
+  .toc-card {
+    border:1px solid rgba(255,255,255,0.14); border-radius:14px;
+    padding:20px; height:100%;
+    transition: all .25s; display:block;
+  }
+  .toc-card:hover { border-color:var(--accent); transform:translateY(-4px); background:rgba(255,255,255,0.04); }
+  .toc-card .no { font-size:12px; color:var(--accent); letter-spacing:2px; }
+  .toc-card .t { font-size:17px; font-weight:700; margin-top:6px; }
+  .toc-card .s { font-size:13px; color:var(--on-dark-muted); margin-top:4px; }
+
+  /* ===== 作品详情 ===== */
+  .case {
+    padding: 100px 7vw; max-width:1000px; margin:0 auto;
+  }
+  .case:nth-child(odd) { background:var(--bg); }
+  .case:nth-child(even) { background:var(--bg-soft); }
+  .case .kicker { font-size:12px; letter-spacing:3px; color:var(--accent); text-transform:uppercase; margin-bottom:12px; }
+  .case h2 { font-size:clamp(30px,4.5vw,44px); font-weight:800; margin-bottom:8px; }
+  .case .subtitle { font-size:16px; color:var(--muted); margin-bottom:36px; }
+
+  .case .media { border-radius:14px; overflow:hidden; margin-bottom:36px; background:var(--accent-deep); min-height:260px; display:flex; align-items:center; justify-content:center; }
+  .case .media img { width:100%; height:auto; display:block; }
+  .case .media .ph { color:#888; font-size:14px; letter-spacing:2px; }
+
+  .case .block { margin-bottom:22px; }
+  .case .block .label {
+    font-size:12px; font-weight:700; letter-spacing:2px; color:var(--accent-deep);
+    text-transform:uppercase; margin-bottom:6px; display:inline-block;
+    background:var(--bg-soft); border:1px solid var(--border); border-radius:6px; padding:2px 10px;
+  }
+  .case .block p { font-size:15px; color:#333; }
+  .case .block ul { list-style:none; padding:0; margin-top:6px; }
+  .case .block ul li { position:relative; padding-left:18px; font-size:14px; color:#333; margin-bottom:6px; }
+  .case .block ul li::before { content:"—"; position:absolute; left:0; color:var(--accent); }
+
+  .case .results { display:grid; grid-template-columns:repeat(auto-fit,minmax(120px,1fr)); gap:14px; margin-top:8px; }
+  .case .result { background:var(--accent-deep); color:#fff; border-radius:12px; padding:18px 16px; text-align:center; }
+  .case .result .v { font-size:24px; font-weight:800; }
+  .case .result .v span { color:var(--accent); }
+  .case .result .l { font-size:12px; color:var(--on-dark-muted); margin-top:4px; }
+
+  .compare { display:flex; align-items:center; gap:14px; margin-top:8px; }
+  .compare .side { flex:1; background:var(--bg-soft); border:1px solid var(--border); border-radius:10px; padding:16px 12px; text-align:center; }
+  .compare .side .big { font-size:22px; font-weight:800; }
+  .compare .side .big.hl { color:var(--accent); }
+  .compare .side .small { font-size:12px; color:var(--muted); margin-top:4px; }
+  .compare .arrow { font-size:22px; color:var(--accent); flex-shrink:0; }
+
+  .pipeline { margin-top:8px; }
+  .pipeline .in-out { text-align:center; padding:10px; background:var(--accent-deep); color:#fff; border-radius:8px; font-weight:600; font-size:13px; margin:2px 0; }
+  .pipeline .step { display:flex; gap:14px; align-items:flex-start; padding:11px 2px; border-bottom:1px dashed var(--border); }
+  .pipeline .step:last-child { border-bottom:none; }
+  .pipeline .step .no { width:26px; height:26px; border-radius:50%; background:var(--accent-deep); color:#fff; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:700; flex-shrink:0; margin-top:1px; }
+  .pipeline .step .name { font-weight:700; font-size:14px; min-width:96px; flex-shrink:0; }
+  .pipeline .step .desc { font-size:13px; color:var(--muted); }
+  .pipeline .step.core .no { background:var(--accent); }
+  .pipeline .step.core .name { color:var(--accent); }
+
+  /* 返回顶部 */
+  .back-top { text-align:center; padding:20px 0 60px; background:var(--bg-soft); }
+  .back-top a { color:var(--accent-deep); text-decoration:none; font-size:14px; border-bottom:1px solid var(--accent-deep); }
+
+  /* ===== 关于 ===== */
+  .about { background:var(--bg-dark); color:var(--on-dark); padding:80px 7vw; }
+  .about .inner { max-width:1000px; margin:0 auto; }
+  .about h2 { font-size:clamp(28px,4vw,40px); font-weight:800; margin-bottom:20px; }
+  .about p { color:var(--on-dark-muted); font-size:15px; margin-bottom:14px; }
+  .about .contact-row { display:flex; gap:32px; margin-top:24px; flex-wrap:wrap; }
+  .about .contact-row span { color:var(--on-dark-muted); }
+  .about .contact-row a { color:#fff; text-decoration:none; border-bottom:1px solid rgba(255,255,255,0.3); }
+
+  @media (max-width:900px){
+    .toc{grid-template-columns:1fr 1fr;}
+  }
+  @media (max-width:600px){
+    .toc{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== 首屏 Hero ==================== -->
+<header class="hero">
+  <div class="eyebrow">PORTFOLIO · 2027</div>
+  <h1>阮迪云</h1>
+  <div class="tagline">新闻传播出身，把 AI 做成可复用的内容生产流程——从选题到成片，用技术把产能和质感同时拉满。</div>
+  <div class="scroll-note">↓ 点击作品查看详情，或直接向下滚动</div>
+
+  <div class="toc">
+    <a href="#case-movie" class="toc-card">
+      <div class="no">01</div>
+      <div class="t">逆水寒三周年大电影</div>
+      <div class="s">纯 AI 制作的 30 分钟 CG 电影</div>
+    </a>
+    <a href="#case-face" class="toc-card">
+      <div class="no">02</div>
+      <div class="t">AI 角色替换广告</div>
+      <div class="s">3 条差异化内容线的买量素材</div>
+    </a>
+    <a href="#case-haoya" class="toc-card">
+      <div class="no">03</div>
+      <div class="t">好呀娱乐账号</div>
+      <div class="s">5 平台账号从 0 到 1</div>
+    </a>
+    <a href="#case-clip" class="toc-card">
+      <div class="no">04</div>
+      <div class="t">ClipAgent 管线</div>
+      <div class="s">12 阶段影视解说自动化管线</div>
+    </a>
+    <a href="#case-nettv" class="toc-card">
+      <div class="no">05</div>
+      <div class="t">NetTV 提示词引擎</div>
+      <div class="s">S 级漫剧内容生产标准化</div>
+    </a>
+    <a href="#case-community" class="toc-card">
+      <div class="no">06</div>
+      <div class="t">社群运营 & UGC</div>
+      <div class="s">粉丝社群与活动策划</div>
+    </a>
+  </div>
+</header>
+
+<!-- ==================== 作品详情 ==================== -->
+
+<!-- 01 大电影 -->
+<section class="case" id="case-movie">
+  <div class="kicker">01 · 视频作品</div>
+  <h2>逆水寒三周年大电影</h2>
+  <div class="subtitle">纯 AI 工具制作的 30 分钟 CG 电影，独立负责 7 个核心场景全流程</div>
+
+  <div class="media"><img src="assets/movie-s4.png" onerror="this.style.display='none';this.parentElement.innerHTML='<span class=\'ph\'>🎬 视频片段待补</span>'"></div>
+
+  <div class="block">
+    <span class="label">背景</span>
+    <p>逆水寒手游三周年版本更新，需制作一部周年庆 CG 电影，放在游戏内官方活动页为版本引流，用户观影可领游戏道具奖励。项目周期紧，全程用纯 AI 工具制作，无 3D 建模、无真人实拍。</p>
+  </div>
+  <div class="block">
+    <span class="label">我的角色</span>
+    <p>4 人制作团队中，独立负责 7 个核心场景（S4/5/10/11/12/18/19）从剧本到成片的 AI 全流程，并参与全片 60+ 镜头的补充修改。</p>
+  </div>
+  <div class="block">
+    <span class="label">过程</span>
+    <ul>
+      <li><strong>分镜设计</strong>：在剧本基础上完成镜头调度、机位走位、景别切换、运镜节奏，确保大片电影级叙事张力</li>
+      <li><strong>视觉规范</strong>：建立角色视觉 DNA（瓷白柔光肌/飘逸动态/清透光晕）保证全片一致性，沉淀 5 类场景调性系统与运镜分类</li>
+      <li><strong>AI 生成</strong>：用 Image2 + Seedance 提示词精确控制角色外观、场景氛围与镜头运动，替代传统 3D 建模与实拍</li>
+    </ul>
+  </div>
+  <div class="block">
+    <span class="label">结果</span>
+    <div class="results">
+      <div class="result"><div class="v">13<span> 分钟</span></div><div class="l">个人制作（占近半）</div></div>
+      <div class="result"><div class="v">50<span>万+</span></div><div class="l">累计播放</div></div>
+      <div class="result"><div class="v">7000<span>+</span></div><div class="l">点赞</div></div>
+      <div class="result"><div class="v">4600<span>+</span></div><div class="l">收藏</div></div>
+    </div>
+  </div>
+  <div class="block">
+    <span class="label">复盘</span>
+    <p>这套「角色视觉 DNA + 场景调性系统」的方法论，后来成为 NetTV S 级漫剧提示词引擎的核心基础——先理解内容需要什么，再搭系统让 AI 批量做到。</p>
+  </div>
+</section>
+
+<!-- 02 AI换脸 -->
+<section class="case" id="case-face">
+  <div class="kicker">02 · 视频作品</div>
+  <h2>AI 角色替换广告</h2>
+  <div class="subtitle">3 条差异化内容线的买量素材</div>
+
+  <div class="media"><span class="ph">🎬 换脸前后对比图待补</span></div>
+
+  <div class="block">
+    <span class="label">背景</span>
+    <p>为燕云十六声、魔兽世界、永劫无间 3 款游戏制作买量广告素材，需要快速产出吸量短视频用于投放。</p>
+  </div>
+  <div class="block">
+    <span class="label">过程</span>
+    <ul>
+      <li><strong>用户画像分析</strong>：针对 3 款游戏不同的目标用户群体和品牌调性</li>
+      <li><strong>内容线设计</strong>：燕云十六声·搞笑反差、魔兽世界·情怀怀旧、永劫无间·颜值向</li>
+      <li><strong>管线搭建</strong>：关键帧提取 → AI 全身角色替换 → 字幕 BGM 重混，实现批量产出</li>
+    </ul>
+  </div>
+  <div class="block">
+    <span class="label">结果</span>
+    <div class="results">
+      <div class="result"><div class="v">3<span> 条</span></div><div class="l">差异化内容线</div></div>
+      <div class="result"><div class="v">100<span> 条</span></div><div class="l">交付买量素材</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 好呀娱乐 -->
+<section class="case" id="case-haoya">
+  <div class="kicker">03 · 内容运营</div>
+  <h2>好呀娱乐 · 5 平台账号</h2>
+  <div class="subtitle">娱乐新媒体账号从 0 到 1 孵化</div>
+
+  <div class="media"><span class="ph">📱 账号数据截图待补</span></div>
+
+  <div class="block">
+    <span class="label">背景</span>
+    <p>个人项目，从 0 到 1 独立搭建并运营娱乐新媒体账号，覆盖抖音、快手、B站、小红书、微信视频号 5 个平台。</p>
+  </div>
+  <div class="block">
+    <span class="label">过程</span>
+    <ul>
+      <li><strong>选题策划</strong>：结合明星近期热点 + 平台实时热点展开内容创作</li>
+      <li><strong>全流程</strong>：独立完成选题、脚本、剪辑、发布、数据复盘</li>
+      <li><strong>数据驱动</strong>：基于飞瓜、巨量算数输出分析报告，动态调整选题方向与内容形式</li>
+    </ul>
+  </div>
+  <div class="block">
+    <span class="label">结果</span>
+    <div class="results">
+      <div class="result"><div class="v">1084<span>万+</span></div><div class="l">累计播放</div></div>
+      <div class="result"><div class="v">42<span>万+</span></div><div class="l">点赞</div></div>
+      <div class="result"><div class="v">4<span> 条</span></div><div class="l">百万播放视频</div></div>
+      <div class="result"><div class="v">243<span>万</span></div><div class="l">单篇最高播放</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 ClipAgent -->
+<section class="case" id="case-clip">
+  <div class="kicker">04 · AI 项目</div>
+  <h2>ClipAgent 影视解说管线</h2>
+  <div class="subtitle">12 阶段影视解说自动化生产管线</div>
+
+
+  <div class="block">
+    <span class="label">背景</span>
+    <p>网易大神圈子漫剧需批量产出引流短视频，人工制作一条约需 8 小时，无法满足 8 个游戏 IP 并行分发的产能需求。</p>
+  </div>
+  <div class="block">
+    <span class="label">我的角色</span>
+    <p>独立 own，从需求分析、技术选型到管线搭建、迭代优化全链路主导。</p>
+  </div>
+  <div class="block">
+    <span class="label">过程</span>
+    <ul>
+      <li><strong>选题方法论</strong>：调研抖音 TOP 100 影视解说账号，提炼 106 种开场钩子 × 18 种叙事套路 × 5 档时长</li>
+      <li><strong>管线搭建</strong>：12 阶段自动化——语音转写、剧情分析、AI 文案、语音合成、剪辑、字幕渲染、混音</li>
+      <li><strong>质检机制</strong>：双版本竞争 + 多模型裁判打分，根据数据反馈迭代选题</li>
+    </ul>
+  </div>
+  <div class="block">
+    <span class="label">结果</span>
+    <div class="results">
+      <div class="result"><div class="v">94<span>%</span></div><div class="l">效率提升（4h→15min）</div></div>
+      <div class="result"><div class="v">200<span>+条/日</span></div><div class="l">日均产能</div></div>
+      <div class="result"><div class="v">8<span> 个</span></div><div class="l">覆盖游戏 IP</div></div>
+    </div>
+  </div>
+
+  <div class="block">
+    <span class="label">产品设计 · 核心价值</span>
+    <div class="compare">
+      <div class="side"><div class="big">3-5 小时</div><div class="small">人工制作一条</div></div>
+      <div class="arrow">→</div>
+      <div class="side"><div class="big hl">5-15 分钟</div><div class="small">AI 自动生成</div></div>
+    </div>
+  </div>
+
+  <div class="block">
+    <span class="label">产品设计 · 管线流程（11 阶段）</span>
+    <div class="pipeline">
+      <div class="in-out">输入：视频 + 字幕</div>
+      <div class="step"><div class="no">1</div><div class="name">字幕获取</div><div class="desc">SRT 解析 / Whisper 自动转录</div></div>
+      <div class="step"><div class="no">2</div><div class="name">故事分析</div><div class="desc">LLM 分块分析 + 全局合并，提取角色、场景、情绪弧线</div></div>
+      <div class="step"><div class="no">3</div><div class="name">爆点检测</div><div class="desc">6 维评分（好奇心/情绪爆点/反转/高光/悬念/共鸣）筛选爆点片段</div></div>
+      <div class="step"><div class="no">4</div><div class="name">片段选取</div><div class="desc">LLM 选台词 → 模糊匹配精确时间戳，3 秒开场抓人</div></div>
+      <div class="step core"><div class="no">5</div><div class="name">故事重构 ★</div><div class="desc">选档位 + 套路 + 钩子 + 写解说词 + 质量评判（核心环节）</div></div>
+      <div class="step"><div class="no">6</div><div class="name">TTS 配音</div><div class="desc">Qwen 音色设计 → IndexTTS2 克隆 + 情绪控制</div></div>
+      <div class="step"><div class="no">7</div><div class="name">BGM 混音</div><div class="desc">自动选曲 + 混音</div></div>
+      <div class="step"><div class="no">8</div><div class="name">视频提取</div><div class="desc">ffmpeg 截取扩展视频窗口</div></div>
+      <div class="step"><div class="no">9</div><div class="name">HTML 构建</div><div class="desc">Hyperframes 模板组装字幕与标题动画</div></div>
+      <div class="step"><div class="no">10</div><div class="name">渲染</div><div class="desc">headless Chrome 逐帧渲染 → MP4</div></div>
+      <div class="step"><div class="no">11</div><div class="name">后处理</div><div class="desc">1.1x 加速，输出成品</div></div>
+      <div class="in-out">输出：抖音竖屏解说短视频</div>
+    </div>
+  </div>
+
+  <div class="block">
+    <span class="label">产品设计 · 内容引擎</span>
+    <ul>
+      <li><strong>106 种开场钩子</strong>（7 大类）——拆解抖音 Top100 影视解说账号，非通用 AI 文案</li>
+      <li><strong>18 种叙事套路</strong>（结局前置、悬念递进、反差重构、三幕爆发…）——保证每条视频有不同角度</li>
+      <li><strong>5 档时长模板</strong>（45s 短爆款 → 300s 史诗款）+ 质量自评判（Kimi Judge 低于 70 分自动重试）</li>
+    </ul>
+  </div>
+
+  <div class="block">
+    <span class="label">产品设计 · 关键决策</span>
+    <ul>
+      <li><strong>双版本竞争</strong>：同一素材用不同套路+钩子生成 A/B 两版，裁判打分选最优，兼顾多样性与质量</li>
+      <li><strong>阶段化架构</strong>：11 阶段管线，中间结果落盘，支持断点续跑与独立调试</li>
+      <li><strong>多模型协同</strong>：DeepSeek 主写文案、Kimi 独立评判，各取所长</li>
+    </ul>
+    <p style="font-size:12px; color:#aaa; margin-top:12px;"><a href="clipagent-pipeline.html" target="_blank" style="color:#aaa; text-decoration:none; border-bottom:1px solid #ddd;">查看完整管线架构图 →</a></p>
+  </div>
+</section>
+
+<!-- 05 NetTV -->
+<section class="case" id="case-nettv">
+  <div class="kicker">05 · AI 项目</div>
+  <h2>NetTV 漫剧提示词引擎</h2>
+  <div class="subtitle">S 级漫剧内容生产标准化</div>
+
+  <div class="media"><img src="assets/nettv-1.png" onerror="this.style.display='none';this.parentElement.innerHTML='<span class=\'ph\'>🎨 分镜九宫格待补</span>'"></div>
+
+  <div class="block">
+    <span class="label">背景</span>
+    <p>S 级漫剧需将导演分镜表转化为 AI 生图/视频指令，原有单一 Skill 职责混杂，画面质量不稳定。</p>
+  </div>
+  <div class="block">
+    <span class="label">我的角色</span>
+    <p>独立 own 中游提示词引擎，上游对接导演分镜 Skill，下游衔接工程侧生成执行。</p>
+  </div>
+  <div class="block">
+    <span class="label">过程</span>
+    <ul>
+      <li><strong>架构拆分</strong>：历时 13 天 14 轮迭代，将单一模块拆为编排/生图/视频 3 个独立模块</li>
+      <li><strong>质量规范</strong>：建立统一画面质量规范（角色一致性、构图张力）</li>
+      <li><strong>效率优化</strong>：生成指令精简 64%，产出更稳定、成本更低</li>
+    </ul>
+  </div>
+  <div class="block">
+    <span class="label">结果</span>
+    <div class="results">
+      <div class="result"><div class="v">14<span> 轮</span></div><div class="l">版本迭代</div></div>
+      <div class="result"><div class="v">64<span>%</span></div><div class="l">指令精简</div></div>
+      <div class="result"><div class="v">60<span> 集</span></div><div class="l">支撑漫剧量产</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 社群 -->
+<section class="case" id="case-community">
+  <div class="kicker">06 · 内容运营</div>
+  <h2>社群运营 & UGC 活动</h2>
+  <div class="subtitle">粉丝社群搭建与线上活动策划</div>
+
+  <div class="media"><span class="ph">👥 活动截图待补</span></div>
+
+  <div class="block">
+    <span class="label">背景</span>
+    <p>明星后援会网络宣传组，负责多平台粉丝社群搭建与日常运营。</p>
+  </div>
+  <div class="block">
+    <span class="label">过程</span>
+    <ul>
+      <li><strong>社群运营</strong>：微博、微信、小红书等平台社群搭建，内容发布、用户互动、氛围维护</li>
+      <li><strong>UGC 活动</strong>：内容创作、节日运营等多方向线上活动策划</li>
+      <li><strong>创作者孵化</strong>：辅助创作者账号冷启动，提供内容优化建议</li>
+    </ul>
+  </div>
+  <div class="block">
+    <span class="label">结果</span>
+    <div class="results">
+      <div class="result"><div class="v">10<span>+场</span></div><div class="l">UGC 活动</div></div>
+      <div class="result"><div class="v">10<span>万+</span></div><div class="l">参与人次</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 返回顶部 -->
+<div class="back-top"><a href="#">↑ 返回顶部</a></div>
+
+<!-- ==================== 关于 ==================== -->
+<footer class="about">
+  <div class="inner">
+    <h2>关于我</h2>
+    <p>我是阮迪云，暨南大学国际新闻与传播专业 2027 届。新闻传播学科班出身，把「内容审美」和「技术提效」结合——既能独立完成从选题到成片的全流程创作，也能搭建 AI 生产管线让内容规模化产出。</p>
+    <p>在网易互娱期间，我参与了 8 个游戏 IP 的内容生产，从 CG 电影、广告素材到自动化管线，真正把 AI 用进了内容业务。</p>
+    <div class="contact-row">
+      <span>电话 <a href="tel:13423659031">13423659031</a></span>
+      <span>邮箱 <a href="mailto:2769131182@qq.com">2769131182@qq.com</a></span>
+      <span>微信 13423659031</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
