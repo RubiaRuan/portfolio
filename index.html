@@ -93,6 +93,16 @@
   .pipeline .step.core .no { background:var(--accent); }
   .pipeline .step.core .name { color:var(--accent); }
 
+  .ep-links { display:flex; flex-wrap:wrap; gap:10px; margin-top:10px; }
+  .ep-btn {
+    display:inline-block; padding:9px 18px; border-radius:8px;
+    background:#e74c3c; color:#000; text-decoration:none;
+    font-size:13px; font-weight:700; transition: all .2s;
+  }
+  .ep-btn:hover { background:#c0392b; transform:translateY(-2px); }
+  .ep-btn.all { background:var(--accent); color:#fff; }
+  .ep-btn.all:hover { background:var(--accent-deep); color:#fff; }
+
   /* 返回顶部 */
   .back-top { text-align:center; padding:20px 0 60px; background:var(--bg-soft); }
   .back-top a { color:var(--accent-deep); text-decoration:none; font-size:14px; border-bottom:1px solid var(--accent-deep); }
@@ -165,7 +175,11 @@
   <h2>逆水寒三周年大电影</h2>
   <div class="subtitle">纯 AI 工具制作的 30 分钟 CG 电影，独立负责 7 个核心场景全流程</div>
 
-  <div class="media"><img src="assets/movie-s4.png" onerror="this.style.display='none';this.parentElement.innerHTML='<span class=\'ph\'>🎬 视频片段待补</span>'"></div>
+  <div class="media" style="background:#000;">
+    <video controls preload="metadata" poster="assets/movie-s4.png" style="width:100%; max-height:460px; display:block;">
+      <source src="assets/逆水寒三周年大电影/逆水寒大电影混剪1.mp4" type="video/mp4">
+    </video>
+  </div>
 
   <div class="block">
     <span class="label">背景</span>
@@ -191,6 +205,25 @@
       <div class="result"><div class="v">7000<span>+</span></div><div class="l">点赞</div></div>
       <div class="result"><div class="v">4600<span>+</span></div><div class="l">收藏</div></div>
     </div>
+  </div>
+  <div class="block">
+    <span class="label">落地效果</span>
+    <img src="assets/逆水寒三周年大电影/落地游戏内界面.webp" alt="成片落地游戏内界面" style="width:100%; border-radius:12px; border:1px solid var(--border);">
+    <p style="font-size:13px; color:var(--muted); margin-top:8px;">成片落地逆水寒手游官方活动页（游戏内可跳转），用户观影领游戏道具奖励</p>
+  </div>
+  <div class="block">
+    <span class="label">观看影片</span>
+    <div class="ep-links">
+      <a href="https://ds.163.com/feed/6a3d1717f84c093806f17312/" target="_blank" class="ep-btn all">全集</a>
+      <a href="https://ds.163.com/feed/6a3e46e0f73fba1132bb4e64/" target="_blank" class="ep-btn">EP04</a>
+      <a href="https://ds.163.com/feed/6a3e46e32ea62e166d6a6126/" target="_blank" class="ep-btn">EP05</a>
+      <a href="https://ds.163.com/feed/6a3e472ffe41c36f793138d7/" target="_blank" class="ep-btn">EP09</a>
+      <a href="https://ds.163.com/feed/6a3e473091b27375e864e2a5/" target="_blank" class="ep-btn">EP10</a>
+      <a href="https://ds.163.com/feed/6a3e472f7ff78022bad9b10e/" target="_blank" class="ep-btn">EP11</a>
+      <a href="https://ds.163.com/feed/6a3e46e3fe41c36f79313840/" target="_blank" class="ep-btn">EP13</a>
+      <a href="https://ds.163.com/feed/6a3e46df91b27375e864e204/" target="_blank" class="ep-btn">EP18</a>
+    </div>
+    <p style="font-size:12px; color:var(--muted); margin-top:8px;">点击跳转网易大神观看（我负责的 7 个场次 + 全集）</p>
   </div>
   <div class="block">
     <span class="label">复盘</span>
