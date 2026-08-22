@@ -1,0 +1,26 @@
+多游戏 IP 漫剧自动化管线・跨风格适配优化（帮我排版）
+公开成片样例
+（这里放链接）
+项目背景
+针对多款游戏 IP 漫剧并行量产的需求，解决统一生成管线适配不同 IP 风格成本高、调性还原度不足的问题，通过个性化参数调优与流程标准化，实现多 IP 内容的高效适配与稳定产出。
+核心工作
+IP 风格调性匹配
+围绕逆水寒、蛋仔派对、第五人格 3 款游戏的核心 IP 特质，对应古风写实、Q 版卡通、悬疑暗黑的差异化定位，对 AI 生成的视觉风格、叙事节奏进行针对性调优，确保内容贴合 IP 原生调性。
+迭代测试与效果验证
+参与漫剧生成 Agent 的多轮测试，针对风格漂移、细节违和等共性问题输出优化建议，跟进版本迭代效果，持续打磨不同 IP 下的内容生成质量。
+标准化流程沉淀
+梳理不同品类 IP 的风格调优路径与校验标准，沉淀可复用的跨 IP 适配流程，减少后续新项目的重复调试工作量，提升多项目并行生产效率。
+
+项目成果
+完成8款核心游戏 IP 的风格化适配落地，内容调性匹配度显著提升
+沉淀的标准化调优流程，支撑多 IP 漫剧内容并行量产，有效降低适配成本
+
+链接
+
+https://act.ds.163.com/d3fd8379d2e29ba3/outsite?columnId=6a730e90fb210923c3027908&feedId=6a730f6bed602c039ece0cb6&index=1
+
+https://act.ds.163.com/d3fd8379d2e29ba3/outsite?columnId=69f30a5fd5d3c93812c4546c&feedId=69f30af7c0964e7c8ab175fc&index=1
+
+https://act.ds.163.com/d3fd8379d2e29ba3/outsite?columnId=69ff009d210c2b54f6d0401d&feedId=69ff010c2eeb4816a1174cac&index=1
+
+https://act.ds.163.com/d3fd8379d2e29ba3/outsite?columnId=69f3148b1fcfcc687eacebdc&feedId=69f314f5c89b076f78fcb5b4&index=1
